@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RPC Block Explorer</title>
 <style>
-:root,html[data-theme=light]{--bg:radial-gradient(1000px 650px at 10% -10%,#c7d8ff 0%,transparent 60%),radial-gradient(900px 600px at 100% 0%,#ffd9ec 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#c9f3ea 0%,transparent 60%),#eef2fb;--o1:#6d8dff;--o2:#ff9ccf;--o3:#6fe0c3;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--edge:rgba(255,255,255,.9);--hair:rgba(30,40,90,.09);--field:rgba(255,255,255,.7);--tx:#1b2140;--dim:#5d658c;--acc:#3b5bdb;--acc2:#7048e8;--onacc:#fff;--ok:#12a150;--bad:#d6293e;--warn:#b7791f;--shadow:0 8px 30px rgba(60,80,140,.18);--code:rgba(255,255,255,.6);--scheme:light}
-html[data-theme=dark]{--bg:radial-gradient(900px 600px at 15% -10%,rgba(10,132,255,.16) 0%,transparent 60%),radial-gradient(800px 600px at 100% 10%,rgba(94,92,230,.14) 0%,transparent 55%),#000;--glass:rgba(28,28,30,.62);--glass2:rgba(58,58,60,.55);--edge:rgba(255,255,255,.12);--hair:rgba(255,255,255,.08);--field:rgba(118,118,128,.22);--tx:#f5f5f7;--dim:#98989d;--acc:#0a84ff;--acc2:#5e5ce6;--onacc:#fff;--ok:#30d158;--bad:#ff453a;--warn:#ff9f0a;--shadow:0 10px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);--code:rgba(0,0,0,.45);--scheme:dark}
+:root,html[data-theme=light]{--bg:radial-gradient(1000px 650px at 10% -10%,#c7d8ff 0%,transparent 60%),radial-gradient(900px 600px at 100% 0%,#ffd9ec 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#c9f3ea 0%,transparent 60%),#eef2fb;--o1:#6d8dff;--o2:#ff9ccf;--o3:#6fe0c3;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--edge:rgba(255,255,255,.9);--hair:rgba(30,40,90,.09);--field:rgba(255,255,255,.7);--tx:#1b2140;--dim:#5d658c;--acc:#3b5bdb;--acc2:#7048e8;--onacc:#fff;--ok:#12a150;--bad:#d6293e;--warn:#b7791f;--shadow:0 8px 30px rgba(60,80,140,.18);--code:rgba(255,255,255,.6);--pop:rgba(247,249,255,.95);--scheme:light}
+html[data-theme=dark]{--bg:radial-gradient(900px 600px at 15% -10%,rgba(10,132,255,.16) 0%,transparent 60%),radial-gradient(800px 600px at 100% 10%,rgba(94,92,230,.14) 0%,transparent 55%),#000;--glass:rgba(28,28,30,.62);--glass2:rgba(58,58,60,.55);--edge:rgba(255,255,255,.12);--hair:rgba(255,255,255,.08);--field:rgba(118,118,128,.22);--tx:#f5f5f7;--dim:#98989d;--acc:#0a84ff;--acc2:#5e5ce6;--onacc:#fff;--ok:#30d158;--bad:#ff453a;--warn:#ff9f0a;--shadow:0 10px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);--code:rgba(0,0,0,.45);--pop:rgba(28,28,30,.96);--scheme:dark}
 *{box-sizing:border-box}
 html{color-scheme:var(--scheme);min-height:100%;background:var(--bg) fixed}
 body{margin:0;min-height:100vh;background:transparent;color:var(--tx);font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -16,32 +16,46 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .glass,.card,.panel,header,.chip,.hero-card,.net{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
 header{position:sticky;top:0;z-index:5;border-width:0 0 1px;border-radius:0 0 18px 18px;box-shadow:var(--shadow)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
-.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0}
 .brand{font-weight:700;font-size:16px;color:var(--tx);display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
 .brand i{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:inline-block;box-shadow:0 0 18px color-mix(in srgb,var(--acc) 55%,transparent)}
-.rpc{flex:1;min-width:260px;display:flex;gap:8px}
 input,button,select{font:inherit;color:var(--tx);background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:8px 12px;transition:border-color .15s,background .15s,transform .1s}
 input::placeholder{color:var(--dim);opacity:.8}
 input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
-.rpc input{flex:1}
-.rpc .sym{flex:0 0 72px;width:72px}
 button{cursor:pointer}button:hover{border-color:var(--acc);background:var(--glass2)}button:active{transform:scale(.98)}
 button.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:var(--onacc);font-weight:600;box-shadow:0 4px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
 button.pri:hover{filter:brightness(1.08)}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:12px;box-shadow:none}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.off{background:var(--bad)}
-#themeBtn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1}
-nav{display:flex;gap:6px;padding:0 0 8px}
-nav[hidden]{display:none}
-nav a{color:var(--dim);padding:5px 12px;border-radius:999px}
 nav a:hover{text-decoration:none;color:var(--tx);background:var(--glass)}
 nav a.act{color:var(--tx);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge)}
-.subbar{display:flex;align-items:center;gap:14px;padding:0 0 12px;flex-wrap:wrap}
-.search{display:flex;gap:6px;flex:0 1 400px;min-width:200px}.search input{flex:1;min-width:0;padding:5px 11px;font-size:13px;border-radius:10px}.search button{padding:5px 11px;font-size:13px;border-radius:10px}
+.strip{border-bottom:1px solid var(--hair);font-size:12.5px}
+.strip-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.sponsor{display:flex;align-items:center;gap:8px;color:var(--dim);min-width:0}
 .sponsor[hidden]{display:none}
-.sponsor{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);min-width:0}
-.sponsor .tag{padding:2px 8px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em}
-.sponsor a,.sponsor #sponsorText{color:var(--tx);font-weight:500}
+.sponsor .tag{flex:none;padding:1px 8px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em}
+.sponsor a,.sponsor #sponsorText{color:var(--tx);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl{display:flex;align-items:center;gap:6px;margin-left:auto}
+.ctl button{padding:2px 10px;font-size:12px;border-radius:9px}
+.ctl #themeBtn{width:26px;height:26px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}
+.top{display:flex;gap:14px;align-items:center;padding:10px 0}
+.sbox{position:relative;flex:1;min-width:0;max-width:760px}
+.search{display:flex;align-items:center;gap:4px;background:var(--field);border:1px solid var(--edge);border-radius:999px;padding:3px}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.search input{flex:1;min-width:0;background:none;border:0;box-shadow:none;padding:6px 8px;border-radius:0}
+.search input:focus{box-shadow:none}
+.netbtn{display:inline-flex;align-items:center;gap:7px;flex:none;max-width:46%;background:var(--glass2);border:1px solid var(--edge);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:500;white-space:nowrap}
+.netbtn #netName{overflow:hidden;text-overflow:ellipsis}.netbtn .car{color:var(--dim);font-size:11px}
+.go{flex:none;width:30px;height:30px;padding:0;border-radius:50%;border:0;background:transparent;font-size:17px;color:var(--dim)}
+.go:hover{color:var(--acc);background:transparent}
+.pop{position:absolute;z-index:10;left:0;top:calc(100% + 8px);width:min(560px,100%);padding:12px;border-radius:18px;background:var(--pop);border:1px solid var(--edge);box-shadow:var(--shadow),0 18px 50px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+.pop[hidden]{display:none}
+.rpc{display:flex;gap:8px}.rpc input{flex:1;min-width:0}.rpc .sym{flex:0 0 72px;width:72px}
+.popnets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.popnets button{padding:4px 10px;border-radius:999px;font-size:12.5px;background:var(--field)}
+.stat{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+nav{display:flex;gap:2px}
+nav[hidden]{display:none}
+nav a{color:var(--dim);padding:6px 13px;border-radius:999px;font-weight:500}
+@media(max-width:760px){.top{flex-wrap:wrap;gap:8px}.sbox{order:9;flex:1 1 100%;max-width:none}.brand{margin-right:auto}.stat{display:none}.sponsor .tag{display:none}}
 @media(max-width:700px){.sponsor{margin-left:0}}
 main{max-width:1280px;margin:0 auto;padding:22px 16px 60px}
 h1{font-size:21px;margin:0 0 14px;letter-spacing:-.01em}h2{font-size:15px;margin:0}
@@ -102,28 +116,36 @@ pre.code{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(
 </style>
 </head>
 <body>
-<header>
+<header id="hdr">
+  <div class="strip"><div class="wrap strip-in">
+    <div class="sponsor" id="sponsor" hidden><span class="tag">Sponsored</span><span id="sponsorText"></span></div>
+    <div class="ctl">
+      <button id="live" type="button" title="Auto-refresh every 3 seconds">Live: on</button>
+      <button type="button" id="themeBtn" aria-label="Switch between light and dark"></button>
+    </div>
+  </div></div>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#/"><i></i>RPC Explorer</a>
-      <form class="rpc" id="rpcForm">
-        <input id="rpcUrl" type="url" placeholder="Select a network or enter an endpoint" autocomplete="off" spellcheck="false">
-        <input id="symbol" class="sym" type="text" maxlength="8" title="Native coin symbol" value="ETH">
-        <button class="pri" type="submit">Connect</button>
-      </form>
-      <span class="chip"><span class="dot" id="dot"></span><span id="status">not connected</span></span>
-      <button type="button" id="themeBtn" aria-label="Switch between light and dark"></button>
-      <button id="live" type="button" title="Auto-refresh every 3 seconds">Live: on</button>
-    </div>
-    <nav id="nav" hidden>
-      <a href="#/network" data-r="network">Network</a>
-    </nav>
-    <div class="subbar">
-      <form class="search" id="searchForm">
-        <input id="q" type="text" placeholder="Search blocks, transactions and addresses" autocomplete="off" spellcheck="false">
-        <button type="submit">Search</button>
-      </form>
-      <div class="sponsor" id="sponsor" hidden><span class="tag">Sponsored</span><span id="sponsorText"></span></div>
+      <div class="sbox">
+        <form class="search" id="searchForm">
+          <button type="button" class="netbtn" id="netBtn" aria-haspopup="true" aria-expanded="false" title="Change network"><span class="dot" id="dot"></span><span id="netName">Select network</span><span class="car">▾</span></button>
+          <input id="q" type="text" placeholder="Search blocks, transactions and addresses" autocomplete="off" spellcheck="false">
+          <button type="submit" class="go" aria-label="Search">⌕</button>
+        </form>
+        <div class="pop" id="pop" hidden>
+          <form class="rpc" id="rpcForm">
+            <input id="rpcUrl" type="url" placeholder="https://endpoint" autocomplete="off" spellcheck="false" aria-label="Network endpoint">
+            <input id="symbol" class="sym" type="text" maxlength="8" title="Native coin symbol" aria-label="Coin symbol" value="ETH">
+            <button class="pri" type="submit">Connect</button>
+          </form>
+          <div class="popnets" id="popNets"></div>
+        </div>
+      </div>
+      <nav id="nav" hidden>
+        <a href="#/network" data-r="network">Network</a>
+      </nav>
+      <span class="stat" id="statWrap"><span id="status">not connected</span></span>
     </div>
   </div>
 </header>
@@ -431,7 +453,7 @@ function setTheme(t) {
 }
 $('#themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
-const SPONSOR = { text: 'DLC @ 2027', note: 'Save the date', url: '' };
+const SPONSOR = { text: 'DLC @ 2027', note: 'Onchain RPC explorer for all EVM chains', url: '' };
 (() => {
   const el = $('#sponsorText'); if (!SPONSOR.text) return;
   const label = SPONSOR.text + (SPONSOR.note ? ' · ' + SPONSOR.note : '');
@@ -446,6 +468,7 @@ const NETWORKS = [
   ['Optimism', 'Layer 2', 'ETH', 'https://optimism-rpc.publicnode.com', '#ef4444'], ['Polygon', 'PoS chain', 'POL', 'https://polygon-bor-rpc.publicnode.com', '#9333ea'],
   ['BNB Chain', 'Smart Chain', 'BNB', 'https://bsc-rpc.publicnode.com', '#d99a00'], ['Gnosis', 'Gnosis Chain', 'xDAI', 'https://gnosis-rpc.publicnode.com', '#059669']
 ];
+$('#popNets').innerHTML = NETWORKS.map((n, i) => `<button type="button" data-net="${i}">${esc(n[0])}</button>`).join('');
 function landingHtml() {
   const nets = NETWORKS.map((n, i) => `<button type="button" class="net" data-net="${i}"><span class="ico" style="background:${n[4]}">${esc(n[0][0])}</span><span><b>${esc(n[0])}</b><small>${esc(n[1])} · ${esc(n[2])}</small></span></button>`).join('');
   const card = '<div class="card"><div class="sk"></div><div class="sk"></div></div>';
@@ -453,10 +476,12 @@ function landingHtml() {
     <p>Live blocks, transactions, contracts and validators for any EVM network. Everything runs in your browser, and nothing is stored.</p>
     <div class="feats"><span>Blocks &amp; transactions</span><span>Decoded calls &amp; events</span><span>Proxy detection</span><span>Validator health</span><span>Live updates</span></div></div>
     <div class="sect">Popular networks</div><div class="nets">${nets}</div>
+    <div class="sect" style="text-align:center;margin-top:18px">Running your own node? <a href="#/" data-open-net>Enter a custom endpoint</a></div>
     <div class="sect">Live overview</div>
     <div class="preview"><div class="skcards">${card.repeat(4)}</div><div class="panel skrows"><div class="sk" style="width:30%"></div>${'<div class="sk"></div>'.repeat(5)}</div></div>`;
 }
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-open-net]')) { e.preventDefault(); togglePop(); return; }
   const b = e.target.closest('[data-net]'); if (!b) return;
   const n = NETWORKS[+b.dataset.net];
   $('#rpcUrl').value = n[3]; $('#symbol').value = n[2]; S.symbol = n[2]; connect(n[3]);
@@ -490,8 +515,17 @@ function blockedByMixedContent(u) {
   if (location.protocol !== 'https:' || !/^http:\/\//i.test(u)) return false;
   try { const h = new URL(u).hostname; return !(h === 'localhost' || h === '127.0.0.1' || h === '[::1]'); } catch { return true; }
 }
+function netLabel(u) {
+  const n = NETWORKS.find(x => x[3] === u); if (n) return n[0];
+  try { return new URL(u).hostname.replace(/^(www|rpc)\./, ''); } catch { return 'Custom'; }
+}
+function closePop() { $('#pop').hidden = true; $('#netBtn').setAttribute('aria-expanded', 'false'); }
+function togglePop() {
+  const open = $('#pop').hidden; $('#pop').hidden = !open; $('#netBtn').setAttribute('aria-expanded', String(open));
+  if (open) { $('#rpcUrl').focus(); $('#rpcUrl').select(); }
+}
 function connect(url) {
-  S.rpc = url.trim(); $('#nav').hidden = !S.rpc; S.consensus = undefined; cache.blocks.clear(); S.latest = null;
+  S.rpc = url.trim(); $('#nav').hidden = !S.rpc; $('#netName').textContent = S.rpc ? netLabel(S.rpc) : 'Select network'; closePop(); S.consensus = undefined; cache.blocks.clear(); S.latest = null;
   setStatus(false, S.rpc ? 'connecting…' : 'not connected');
   route();
 }
@@ -524,6 +558,9 @@ $('#searchForm').addEventListener('submit', async e => {
     else throw new Error('Enter a block number, 0x block/transaction hash or 0x address');
   } catch (err) { app.innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 });
+$('#netBtn').addEventListener('click', togglePop);
+document.addEventListener('mousedown', e => { if (!$('#pop').hidden && !e.target.closest('.sbox')) closePop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
 $('#live').addEventListener('click', () => { S.live = !S.live; $('#live').textContent = 'Live: ' + (S.live ? 'on' : 'off'); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
