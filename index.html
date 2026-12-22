@@ -32,6 +32,7 @@ button.pri:hover{filter:brightness(1.08)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.off{background:var(--bad)}
 #themeBtn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1}
 nav{display:flex;gap:6px;padding:0 0 8px}
+nav[hidden]{display:none}
 nav a{color:var(--dim);padding:5px 12px;border-radius:999px}
 nav a:hover{text-decoration:none;color:var(--tx);background:var(--glass)}
 nav a.act{color:var(--tx);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge)}
@@ -108,8 +109,7 @@ pre.code{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(
       <button type="button" id="themeBtn" aria-label="Switch between light and dark"></button>
       <button id="live" type="button" title="Auto-refresh every 3 seconds">Live: on</button>
     </div>
-    <nav id="nav">
-      <a href="#/" data-r="">Home</a>
+    <nav id="nav" hidden>
       <a href="#/network" data-r="network">Network</a>
     </nav>
     <form class="search" id="searchForm">
@@ -473,7 +473,7 @@ function blockedByMixedContent(u) {
   try { const h = new URL(u).hostname; return !(h === 'localhost' || h === '127.0.0.1' || h === '[::1]'); } catch { return true; }
 }
 function connect(url) {
-  S.rpc = url.trim(); S.consensus = undefined; cache.blocks.clear(); S.latest = null;
+  S.rpc = url.trim(); $('#nav').hidden = !S.rpc; S.consensus = undefined; cache.blocks.clear(); S.latest = null;
   setStatus(false, S.rpc ? 'connecting…' : 'not connected');
   route();
 }
