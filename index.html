@@ -36,7 +36,13 @@ nav[hidden]{display:none}
 nav a{color:var(--dim);padding:5px 12px;border-radius:999px}
 nav a:hover{text-decoration:none;color:var(--tx);background:var(--glass)}
 nav a.act{color:var(--tx);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge)}
-.search{display:flex;gap:8px;padding:0 0 12px}.search input{flex:1}
+.subbar{display:flex;align-items:center;gap:14px;padding:0 0 12px;flex-wrap:wrap}
+.search{display:flex;gap:6px;flex:0 1 400px;min-width:200px}.search input{flex:1;min-width:0;padding:5px 11px;font-size:13px;border-radius:10px}.search button{padding:5px 11px;font-size:13px;border-radius:10px}
+.sponsor[hidden]{display:none}
+.sponsor{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);min-width:0}
+.sponsor .tag{padding:2px 8px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em}
+.sponsor a,.sponsor #sponsorText{color:var(--tx);font-weight:500}
+@media(max-width:700px){.sponsor{margin-left:0}}
 main{max-width:1280px;margin:0 auto;padding:22px 16px 60px}
 h1{font-size:21px;margin:0 0 14px;letter-spacing:-.01em}h2{font-size:15px;margin:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:20px}
@@ -112,10 +118,13 @@ pre.code{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(
     <nav id="nav" hidden>
       <a href="#/network" data-r="network">Network</a>
     </nav>
-    <form class="search" id="searchForm">
-      <input id="q" type="text" placeholder="Search blocks, transactions and addresses" autocomplete="off" spellcheck="false">
-      <button type="submit">Search</button>
-    </form>
+    <div class="subbar">
+      <form class="search" id="searchForm">
+        <input id="q" type="text" placeholder="Search blocks, transactions and addresses" autocomplete="off" spellcheck="false">
+        <button type="submit">Search</button>
+      </form>
+      <div class="sponsor" id="sponsor" hidden><span class="tag">Sponsored</span><span id="sponsorText"></span></div>
+    </div>
   </div>
 </header>
 <main id="app"></main>
@@ -421,6 +430,15 @@ function setTheme(t) {
   b.title = t === 'dark' ? 'Switch to light' : 'Switch to dark';
 }
 $('#themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+const SPONSOR = { text: 'DLC @ 2027', note: 'Save the date', url: '' };
+(() => {
+  const el = $('#sponsorText'); if (!SPONSOR.text) return;
+  const label = SPONSOR.text + (SPONSOR.note ? ' · ' + SPONSOR.note : '');
+  if (/^https:\/\//.test(SPONSOR.url)) { const a = document.createElement('a'); a.href = SPONSOR.url; a.target = '_blank'; a.rel = 'noopener sponsored'; a.textContent = label; el.replaceWith(a); a.id = 'sponsorText'; }
+  else el.textContent = label;
+  $('#sponsor').hidden = false;
+})();
 
 const NETWORKS = [
   ['Ethereum', 'Mainnet', 'ETH', 'https://ethereum-rpc.publicnode.com', '#627eea'], ['Sepolia', 'Ethereum testnet', 'ETH', 'https://ethereum-sepolia-rpc.publicnode.com', '#8b5cf6'],
