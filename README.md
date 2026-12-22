@@ -10,13 +10,13 @@ A single-page, read-only block explorer for any EVM JSON-RPC endpoint (built aga
 
 ## Connect via link
 
-`https://<host>/#rpc=https://your-node.example.com&symbol=ETH&theme=aurora`
+`https://<host>/#rpc=https://your-node.example.com&symbol=ETH&theme=dark`
 
 The fragment is never sent to the server. The page reads it once and removes it from the address bar.
 
 ## Themes
 
-Glassmorphism themes: `aurora` (default), `frost` (light), `sunset`, `ocean`, plus a solid `midnight`. Pick one with the swatches in the header. The choice is not saved.
+Light (frosted glass) and dark (black glass). Use the toggle in the header. It follows your system setting on load and is not saved. Add `theme=light` or `theme=dark` to the link to choose one.
 
 ## Limits
 

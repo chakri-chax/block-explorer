@@ -5,24 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RPC Block Explorer</title>
 <style>
-:root,html[data-theme=aurora]{--bg:radial-gradient(1200px 700px at 12% -10%,#3b2a7a 0%,transparent 60%),radial-gradient(900px 600px at 95% 10%,#0e5a73 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#5b1f6b 0%,transparent 60%),#0a0b1e;--o1:#7c5cff;--o2:#22d3ee;--o3:#f472b6;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.11);--edge:rgba(255,255,255,.16);--hair:rgba(255,255,255,.08);--field:rgba(255,255,255,.08);--tx:#eef0ff;--dim:#a3a8cf;--acc:#22d3ee;--acc2:#a78bfa;--onacc:#06222a;--ok:#4ade80;--bad:#fb7185;--warn:#fbbf24;--shadow:0 8px 32px rgba(3,4,20,.45);--code:rgba(5,6,25,.45);--scheme:dark}
-html[data-theme=frost]{--bg:radial-gradient(1000px 650px at 10% -10%,#c7d8ff 0%,transparent 60%),radial-gradient(900px 600px at 100% 0%,#ffd9ec 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#c9f3ea 0%,transparent 60%),#eef2fb;--o1:#6d8dff;--o2:#ff9ccf;--o3:#6fe0c3;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--edge:rgba(255,255,255,.9);--hair:rgba(30,40,90,.09);--field:rgba(255,255,255,.7);--tx:#1b2140;--dim:#5d658c;--acc:#3b5bdb;--acc2:#7048e8;--onacc:#fff;--ok:#12a150;--bad:#d6293e;--warn:#b7791f;--shadow:0 8px 30px rgba(60,80,140,.18);--code:rgba(255,255,255,.6);--scheme:light}
-html[data-theme=sunset]{--bg:radial-gradient(1100px 700px at 0% 0%,#7a1f4a 0%,transparent 60%),radial-gradient(900px 600px at 100% 20%,#8a3a12 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#4a1768 0%,transparent 60%),#1a0b16;--o1:#ff5d8f;--o2:#ffb347;--o3:#9b5cff;--glass:rgba(255,235,225,.08);--glass2:rgba(255,235,225,.13);--edge:rgba(255,220,200,.2);--hair:rgba(255,220,200,.09);--field:rgba(255,235,225,.09);--tx:#fff1ea;--dim:#d1a9a0;--acc:#ffb347;--acc2:#ff7aa8;--onacc:#2a1204;--ok:#7be0a1;--bad:#ff7b8a;--warn:#ffd166;--shadow:0 8px 32px rgba(20,4,12,.5);--code:rgba(25,6,16,.5);--scheme:dark}
-html[data-theme=ocean]{--bg:radial-gradient(1100px 700px at 15% -10%,#0b5d8f 0%,transparent 60%),radial-gradient(900px 600px at 100% 30%,#0a7a6c 0%,transparent 55%),radial-gradient(900px 700px at 40% 115%,#123a8a 0%,transparent 60%),#06121f;--o1:#2dd4bf;--o2:#38bdf8;--o3:#6366f1;--glass:rgba(200,240,255,.07);--glass2:rgba(200,240,255,.12);--edge:rgba(180,230,255,.18);--hair:rgba(180,230,255,.08);--field:rgba(200,240,255,.08);--tx:#e8f7ff;--dim:#8fb6c9;--acc:#2dd4bf;--acc2:#38bdf8;--onacc:#032a26;--ok:#5eead4;--bad:#fb7185;--warn:#fcd34d;--shadow:0 8px 32px rgba(1,10,20,.5);--code:rgba(2,14,26,.5);--scheme:dark}
-html[data-theme=midnight]{--bg:#0b1220;--o1:transparent;--o2:transparent;--o3:transparent;--glass:#111a2e;--glass2:#16213a;--edge:#223052;--hair:#1a2542;--field:#16213a;--tx:#e6ecf8;--dim:#8da0c4;--acc:#35d0c0;--acc2:#6aa6ff;--onacc:#04201d;--ok:#3ddc97;--bad:#ff6b6b;--warn:#ffc857;--shadow:none;--code:#0a1224;--scheme:dark}
+:root,html[data-theme=light]{--bg:radial-gradient(1000px 650px at 10% -10%,#c7d8ff 0%,transparent 60%),radial-gradient(900px 600px at 100% 0%,#ffd9ec 0%,transparent 55%),radial-gradient(900px 700px at 50% 110%,#c9f3ea 0%,transparent 60%),#eef2fb;--o1:#6d8dff;--o2:#ff9ccf;--o3:#6fe0c3;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--edge:rgba(255,255,255,.9);--hair:rgba(30,40,90,.09);--field:rgba(255,255,255,.7);--tx:#1b2140;--dim:#5d658c;--acc:#3b5bdb;--acc2:#7048e8;--onacc:#fff;--ok:#12a150;--bad:#d6293e;--warn:#b7791f;--shadow:0 8px 30px rgba(60,80,140,.18);--code:rgba(255,255,255,.6);--scheme:light}
+html[data-theme=dark]{--bg:radial-gradient(900px 600px at 15% -10%,rgba(10,132,255,.16) 0%,transparent 60%),radial-gradient(800px 600px at 100% 10%,rgba(94,92,230,.14) 0%,transparent 55%),#000;--glass:rgba(28,28,30,.62);--glass2:rgba(58,58,60,.55);--edge:rgba(255,255,255,.12);--hair:rgba(255,255,255,.08);--field:rgba(118,118,128,.22);--tx:#f5f5f7;--dim:#98989d;--acc:#0a84ff;--acc2:#5e5ce6;--onacc:#fff;--ok:#30d158;--bad:#ff453a;--warn:#ff9f0a;--shadow:0 10px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);--code:rgba(0,0,0,.45);--scheme:dark}
 *{box-sizing:border-box}
 html{color-scheme:var(--scheme);min-height:100%;background:var(--bg) fixed}
-body{margin:0;min-height:100vh;background:transparent;color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
-body::before,body::after{content:"";position:fixed;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.38;pointer-events:none}
-body::before{background:var(--o1);top:-14vmax;left:-10vmax;animation:drift1 24s ease-in-out infinite alternate}
-body::after{background:var(--o2);bottom:-16vmax;right:-12vmax;animation:drift2 30s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate(12vmax,8vmax) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-10vmax,-6vmax) scale(1.1)}}
-@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+body{margin:0;min-height:100vh;background:transparent;color:var(--tx);font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
 .dim{color:var(--dim)}
-.glass,.card,.panel,header,.chip,.hero-card,.net{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.glass,.card,.panel,header,.chip,.hero-card,.net{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
 header{position:sticky;top:0;z-index:5;border-width:0 0 1px;border-radius:0 0 18px 18px;box-shadow:var(--shadow)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
 .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0}
@@ -39,9 +30,7 @@ button.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border-colo
 button.pri:hover{filter:brightness(1.08)}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:12px;box-shadow:none}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.off{background:var(--bad)}
-.themes{display:flex;gap:6px;align-items:center}
-.themes button{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid var(--edge)}
-.themes button[aria-pressed=true]{border-color:var(--tx);box-shadow:0 0 0 2px color-mix(in srgb,var(--tx) 25%,transparent)}
+#themeBtn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1}
 nav{display:flex;gap:6px;padding:0 0 8px}
 nav a{color:var(--dim);padding:5px 12px;border-radius:999px}
 nav a:hover{text-decoration:none;color:var(--tx);background:var(--glass)}
@@ -111,12 +100,12 @@ pre.code{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(
     <div class="top">
       <a class="brand" href="#/"><i></i>RPC Explorer</a>
       <form class="rpc" id="rpcForm">
-        <input id="rpcUrl" type="url" placeholder="Paste a JSON-RPC URL, e.g. https://your-node.example.com" autocomplete="off" spellcheck="false">
+        <input id="rpcUrl" type="url" placeholder="Select a network or enter an endpoint" autocomplete="off" spellcheck="false">
         <input id="symbol" class="sym" type="text" maxlength="8" title="Native coin symbol" value="ETH">
         <button class="pri" type="submit">Connect</button>
       </form>
       <span class="chip"><span class="dot" id="dot"></span><span id="status">not connected</span></span>
-      <div class="themes" id="themes" role="group" aria-label="Theme"></div>
+      <button type="button" id="themeBtn" aria-label="Switch between light and dark"></button>
       <button id="live" type="button" title="Auto-refresh every 3 seconds">Live: on</button>
     </div>
     <nav id="nav">
@@ -124,7 +113,7 @@ pre.code{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(
       <a href="#/network" data-r="network">Network</a>
     </nav>
     <form class="search" id="searchForm">
-      <input id="q" type="text" placeholder="Search by block number, block hash, transaction hash or address" autocomplete="off" spellcheck="false">
+      <input id="q" type="text" placeholder="Search blocks, transactions and addresses" autocomplete="off" spellcheck="false">
       <button type="submit">Search</button>
     </form>
   </div>
@@ -425,14 +414,13 @@ async function viewNetwork() {
     ${panel('Validators', validators)}${panel('Connected peers', peerRows)}` };
 }
 
-const THEMES = [['aurora', 'Aurora', 'linear-gradient(135deg,#7c5cff,#22d3ee)'], ['frost', 'Frost (light)', 'linear-gradient(135deg,#c7d8ff,#ffd9ec)'], ['sunset', 'Sunset', 'linear-gradient(135deg,#ff5d8f,#ffb347)'], ['ocean', 'Ocean', 'linear-gradient(135deg,#2dd4bf,#38bdf8)'], ['midnight', 'Midnight (solid)', '#0b1220']];
 function setTheme(t) {
-  if (!THEMES.some(x => x[0] === t)) t = 'aurora';
+  if (t !== 'dark') t = 'light';
   document.documentElement.dataset.theme = t;
-  document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  const b = $('#themeBtn'); b.textContent = t === 'dark' ? '☀' : '☾';
+  b.title = t === 'dark' ? 'Switch to light' : 'Switch to dark';
 }
-$('#themes').innerHTML = THEMES.map(([id, label, bg]) => `<button type="button" data-t="${id}" title="${label}" aria-label="${label} theme" style="background:${bg}"></button>`).join('');
-$('#themes').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) setTheme(b.dataset.t); });
+$('#themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
 const NETWORKS = [
   ['Ethereum', 'Mainnet', 'ETH', 'https://ethereum-rpc.publicnode.com', '#627eea'], ['Sepolia', 'Ethereum testnet', 'ETH', 'https://ethereum-sepolia-rpc.publicnode.com', '#8b5cf6'],
@@ -443,11 +431,11 @@ const NETWORKS = [
 function landingHtml() {
   const nets = NETWORKS.map((n, i) => `<button type="button" class="net" data-net="${i}"><span class="ico" style="background:${n[4]}">${esc(n[0][0])}</span><span><b>${esc(n[0])}</b><small>${esc(n[1])} · ${esc(n[2])}</small></span></button>`).join('');
   const card = '<div class="card"><div class="sk"></div><div class="sk"></div></div>';
-  return `<div class="hero"><h1>Explore any EVM chain,<br>straight from its RPC</h1>
-    <p>Paste a JSON-RPC endpoint above, or start with a public network below. Blocks, transactions, contracts and validators are read directly by your browser. Nothing is stored and nothing goes through a server.</p>
+  return `<div class="hero"><h1>The chain, at a glance.</h1>
+    <p>Live blocks, transactions, contracts and validators for any EVM network. Everything runs in your browser, and nothing is stored.</p>
     <div class="feats"><span>Blocks &amp; transactions</span><span>Decoded calls &amp; events</span><span>Proxy detection</span><span>Validator health</span><span>Live updates</span></div></div>
-    <div class="sect">Try a public network</div><div class="nets">${nets}</div>
-    <div class="sect">What you will see</div>
+    <div class="sect">Popular networks</div><div class="nets">${nets}</div>
+    <div class="sect">Live overview</div>
     <div class="preview"><div class="skcards">${card.repeat(4)}</div><div class="panel skrows"><div class="sk" style="width:30%"></div>${'<div class="sk"></div>'.repeat(5)}</div></div>`;
 }
 document.addEventListener('click', e => {
@@ -457,23 +445,24 @@ document.addEventListener('click', e => {
 });
 
 function setStatus(on, text) { $('#dot').className = 'dot ' + (on ? 'on' : 'off'); $('#status').textContent = text; }
-async function route() {
+async function route(silent = false) {
   const tok = ++S.view;
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   const p = parts[0] || '', arg = decodeURIComponent(parts.slice(1).join('/'));
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('act', a.dataset.r === (['', 'network'].includes(p) ? p : '')));
   if (!S.rpc) { app.innerHTML = landingHtml(); return; }
-  app.innerHTML = '<div class="empty"><span class="spin"></span>Loading…</div>';
+  if (!silent) { S.shown = null; app.innerHTML = '<div class="empty"><span class="spin"></span>Loading…</div>'; }
   try {
     S.latest = hex2n(await rpc('eth_blockNumber'));
     let v;
     if (p === '') v = await viewHome(); else if (p === 'block') v = await viewBlock(arg); else if (p === 'tx') v = await viewTx(arg);
     else if (p === 'address') v = await viewAddress(arg, tok); else if (p === 'network') v = await viewNetwork(); else throw new Error('Page not found');
     if (tok !== S.view) return;
-    app.innerHTML = v.html; if (v.after) v.after();
+    if (v.html !== S.shown) { const y = scrollY; app.innerHTML = v.html; S.shown = v.html; if (v.after) v.after(); if (silent) scrollTo(0, y); }
     setStatus(true, 'connected · block ' + fmtNum(S.latest ?? 0));
   } catch (e) {
     if (tok !== S.view) return;
+    if (silent) { setStatus(false, 'reconnecting…'); return; }
     if (!/^(Invalid|Block not found|Transaction not found|Page not found)/.test(e.message || '')) setStatus(false, 'error');
     app.innerHTML = `<div class="err">${esc(e.message || e)}${/Failed to fetch|NetworkError/.test(e.message) ? '\n\nThe browser could not reach this RPC. Check the URL, and that the node allows browser requests (CORS).' : ''}</div>`;
   }
@@ -494,7 +483,7 @@ function tick() {
     if (!S.rpc || !S.live || document.hidden) return;
     const n = await rpcSoft('eth_blockNumber'); if (n == null) { setStatus(false, 'unreachable'); return; }
     const num = hex2n(n);
-    if (S.latest !== null && num !== S.latest) { const p = location.hash.replace(/^#\/?/, '').split('/')[0]; if (p === '') route(); else { S.latest = num; setStatus(true, 'connected · block ' + fmtNum(num)); } }
+    if (S.latest !== null && num !== S.latest) { const p = location.hash.replace(/^#\/?/, '').split('/')[0]; if (p === '') route(true); else { S.latest = num; setStatus(true, 'connected · block ' + fmtNum(num)); } }
   }, 3000);
 }
 
@@ -527,7 +516,7 @@ document.addEventListener('click', e => {
 window.addEventListener('hashchange', route);
 
 const fragment = new URLSearchParams(location.hash.replace(/^#\/?/, ''));
-setTheme(fragment.get('theme') || 'aurora');
+setTheme(fragment.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 const start = (fragment.get('rpc') || '').trim();
 S.symbol = (fragment.get('symbol') || '').trim().slice(0, 10) || 'ETH'; $('#symbol').value = S.symbol;
 if (fragment.has('rpc') || fragment.has('symbol') || fragment.has('theme')) history.replaceState(null, '', location.pathname + location.search);
