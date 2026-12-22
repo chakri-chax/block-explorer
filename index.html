@@ -16,12 +16,11 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .glass,.card,.panel,header,.chip,.hero-card,.net{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
 header{position:sticky;top:0;z-index:5;border-width:0 0 1px;border-radius:0 0 18px 18px;box-shadow:var(--shadow)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
-.top{display:flex;gap:10px;align-items:center;padding:10px 0}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0}
 .brand{font-weight:700;font-size:16px;color:var(--tx);display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
 .brand i{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:inline-block;box-shadow:0 0 18px color-mix(in srgb,var(--acc) 55%,transparent)}
-.rpc{display:flex;gap:8px;padding:0 0 10px}
-header.has-rpc:not(.edit) .rpc{display:none}
-input,button,select{font:inherit;color:var(--tx);background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:7px 12px;transition:border-color .15s,background .15s,transform .1s}
+.rpc{flex:1;min-width:260px;display:flex;gap:8px}
+input,button,select{font:inherit;color:var(--tx);background:var(--field);border:1px solid var(--edge);border-radius:12px;padding:8px 12px;transition:border-color .15s,background .15s,transform .1s}
 input::placeholder{color:var(--dim);opacity:.8}
 input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
 .rpc input{flex:1}
@@ -29,15 +28,14 @@ input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(
 button{cursor:pointer}button:hover{border-color:var(--acc);background:var(--glass2)}button:active{transform:scale(.98)}
 button.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:var(--onacc);font-weight:600;box-shadow:0 4px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
 button.pri:hover{filter:brightness(1.08)}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12px;box-shadow:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:12px;box-shadow:none}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dot.off{background:var(--bad)}
-#themeBtn{flex:none;width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1}
-nav{display:flex;gap:2px;margin-left:6px}
-nav a{color:var(--dim);padding:5px 11px;border-radius:999px;font-weight:500}
+#themeBtn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1}
+nav{display:flex;gap:6px;padding:0 0 8px}
+nav a{color:var(--dim);padding:5px 12px;border-radius:999px}
 nav a:hover{text-decoration:none;color:var(--tx);background:var(--glass)}
 nav a.act{color:var(--tx);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge)}
-.search{flex:1;min-width:0;display:flex}.search input{flex:1;min-width:0;border-radius:999px;padding:7px 16px}
-@media(max-width:860px){.top{flex-wrap:wrap}.search{order:9;flex:1 1 100%}.brand{margin-right:auto}}
+.search{display:flex;gap:8px;padding:0 0 12px}.search input{flex:1}
 main{max-width:1280px;margin:0 auto;padding:22px 16px 60px}
 h1{font-size:21px;margin:0 0 14px;letter-spacing:-.01em}h2{font-size:15px;margin:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:20px}
@@ -97,25 +95,26 @@ pre.code{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(
 </style>
 </head>
 <body>
-<header id="hdr">
+<header>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#/"><i></i>RPC Explorer</a>
-      <nav id="nav">
-        <a href="#/" data-r="">Home</a>
-        <a href="#/network" data-r="network">Network</a>
-      </nav>
-      <form class="search" id="searchForm">
-        <input id="q" type="text" placeholder="Search blocks, transactions and addresses" autocomplete="off" spellcheck="false">
+      <form class="rpc" id="rpcForm">
+        <input id="rpcUrl" type="url" placeholder="Select a network or enter an endpoint" autocomplete="off" spellcheck="false">
+        <input id="symbol" class="sym" type="text" maxlength="8" title="Native coin symbol" value="ETH">
+        <button class="pri" type="submit">Connect</button>
       </form>
-      <button type="button" class="chip" id="chipBtn" title="Change network"><span class="dot" id="dot"></span><span id="status">not connected</span></button>
-      <button id="live" type="button" title="Auto-refresh every 3 seconds">Live: on</button>
+      <span class="chip"><span class="dot" id="dot"></span><span id="status">not connected</span></span>
       <button type="button" id="themeBtn" aria-label="Switch between light and dark"></button>
+      <button id="live" type="button" title="Auto-refresh every 3 seconds">Live: on</button>
     </div>
-    <form class="rpc" id="rpcForm">
-      <input id="rpcUrl" type="url" placeholder="Select a network or enter an endpoint" autocomplete="off" spellcheck="false">
-      <input id="symbol" class="sym" type="text" maxlength="8" title="Native coin symbol" value="ETH">
-      <button class="pri" type="submit">Connect</button>
+    <nav id="nav">
+      <a href="#/" data-r="">Home</a>
+      <a href="#/network" data-r="network">Network</a>
+    </nav>
+    <form class="search" id="searchForm">
+      <input id="q" type="text" placeholder="Search blocks, transactions and addresses" autocomplete="off" spellcheck="false">
+      <button type="submit">Search</button>
     </form>
   </div>
 </header>
@@ -474,8 +473,7 @@ function blockedByMixedContent(u) {
   try { const h = new URL(u).hostname; return !(h === 'localhost' || h === '127.0.0.1' || h === '[::1]'); } catch { return true; }
 }
 function connect(url) {
-  S.rpc = url.trim();
-  $('#hdr').classList.toggle('has-rpc', !!S.rpc); $('#hdr').classList.remove('edit'); S.consensus = undefined; cache.blocks.clear(); S.latest = null;
+  S.rpc = url.trim(); S.consensus = undefined; cache.blocks.clear(); S.latest = null;
   setStatus(false, S.rpc ? 'connecting…' : 'not connected');
   route();
 }
@@ -508,7 +506,6 @@ $('#searchForm').addEventListener('submit', async e => {
     else throw new Error('Enter a block number, 0x block/transaction hash or 0x address');
   } catch (err) { app.innerHTML = `<div class="err">${esc(err.message)}</div>`; }
 });
-$('#chipBtn').addEventListener('click', () => { const h = $('#hdr'); h.classList.toggle('edit'); if (h.classList.contains('edit')) $('#rpcUrl').focus(); });
 $('#live').addEventListener('click', () => { S.live = !S.live; $('#live').textContent = 'Live: ' + (S.live ? 'on' : 'off'); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
