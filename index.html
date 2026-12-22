@@ -145,7 +145,7 @@ pre.code{margin:0;padding:11px 13px;background:var(--code);border:1px solid var(
       <nav id="nav" hidden>
         <a href="#/network" data-r="network">Network</a>
       </nav>
-      <span class="stat" id="statWrap"><span id="status">not connected</span></span>
+      <span class="stat" id="statWrap"><span id="status">Not connected</span></span>
     </div>
   </div>
 </header>
@@ -502,11 +502,11 @@ async function route(silent = false) {
     else if (p === 'address') v = await viewAddress(arg, tok); else if (p === 'network') v = await viewNetwork(); else throw new Error('Page not found');
     if (tok !== S.view) return;
     if (v.html !== S.shown) { const y = scrollY; app.innerHTML = v.html; S.shown = v.html; if (v.after) v.after(); if (silent) scrollTo(0, y); }
-    setStatus(true, 'connected · block ' + fmtNum(S.latest ?? 0));
+    setStatus(true, 'Connected · block ' + fmtNum(S.latest ?? 0));
   } catch (e) {
     if (tok !== S.view) return;
-    if (silent) { setStatus(false, 'reconnecting…'); return; }
-    if (!/^(Invalid|Block not found|Transaction not found|Page not found)/.test(e.message || '')) setStatus(false, 'error');
+    if (silent) { setStatus(false, 'Reconnecting…'); return; }
+    if (!/^(Invalid|Block not found|Transaction not found|Page not found)/.test(e.message || '')) setStatus(false, 'Error');
     app.innerHTML = `<div class="err">${esc(e.message || e)}${/Failed to fetch|NetworkError/.test(e.message) ? '\n\nThe browser could not reach this RPC. Check the URL, and that the node allows browser requests (CORS).' : ''}</div>`;
   }
 }
@@ -526,16 +526,16 @@ function togglePop() {
 }
 function connect(url) {
   S.rpc = url.trim(); $('#nav').hidden = !S.rpc; $('#netName').textContent = S.rpc ? netLabel(S.rpc) : 'Select network'; closePop(); S.consensus = undefined; cache.blocks.clear(); S.latest = null;
-  setStatus(false, S.rpc ? 'connecting…' : 'not connected');
+  setStatus(false, S.rpc ? 'Connecting…' : 'Not connected');
   route();
 }
 function tick() {
   clearInterval(S.timer);
   S.timer = setInterval(async () => {
     if (!S.rpc || !S.live || document.hidden) return;
-    const n = await rpcSoft('eth_blockNumber'); if (n == null) { setStatus(false, 'unreachable'); return; }
+    const n = await rpcSoft('eth_blockNumber'); if (n == null) { setStatus(false, 'Unreachable'); return; }
     const num = hex2n(n);
-    if (S.latest !== null && num !== S.latest) { const p = location.hash.replace(/^#\/?/, '').split('/')[0]; if (p === '') route(true); else { S.latest = num; setStatus(true, 'connected · block ' + fmtNum(num)); } }
+    if (S.latest !== null && num !== S.latest) { const p = location.hash.replace(/^#\/?/, '').split('/')[0]; if (p === '') route(true); else { S.latest = num; setStatus(true, 'Connected · block ' + fmtNum(num)); } }
   }, 3000);
 }
 
@@ -543,7 +543,7 @@ $('#rpcForm').addEventListener('submit', e => {
   e.preventDefault();
   const u = $('#rpcUrl').value.trim();
   if (u && !/^https?:\/\//i.test(u)) { setStatus(false, 'URL must start with http:// or https://'); return; }
-  if (u && blockedByMixedContent(u)) { setStatus(false, 'http:// RPC blocked on an https page'); app.innerHTML = '<div class="err">This page is served over HTTPS, so the browser blocks calls to a plain http:// RPC (mixed content).\n\nUse an https:// RPC URL, or open this explorer from a local http:// copy.</div>'; return; }
+  if (u && blockedByMixedContent(u)) { setStatus(false, 'Blocked: http:// endpoint on an https page'); app.innerHTML = '<div class="err">This page is served over HTTPS, so the browser blocks calls to a plain http:// RPC (mixed content).\n\nUse an https:// RPC URL, or open this explorer from a local http:// copy.</div>'; return; }
   S.symbol = ($('#symbol').value.trim() || 'ETH');
   connect(u);
 });
@@ -577,7 +577,7 @@ S.symbol = (fragment.get('symbol') || '').trim().slice(0, 10) || 'ETH'; $('#symb
 if (fragment.has('rpc') || fragment.has('symbol') || fragment.has('theme')) history.replaceState(null, '', location.pathname + location.search);
 $('#rpcUrl').value = start;
 tick();
-if (start && blockedByMixedContent(start)) { setStatus(false, 'http:// RPC blocked on an https page'); app.innerHTML = '<div class="err">This page is served over HTTPS, so the browser blocks calls to a plain http:// RPC (mixed content).\n\nUse an https:// RPC URL.</div>'; } else connect(start);
+if (start && blockedByMixedContent(start)) { setStatus(false, 'Blocked: http:// endpoint on an https page'); app.innerHTML = '<div class="err">This page is served over HTTPS, so the browser blocks calls to a plain http:// RPC (mixed content).\n\nUse an https:// RPC URL.</div>'; } else connect(start);
 </script>
 </body>
 </html>
